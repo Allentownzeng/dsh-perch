@@ -75,7 +75,9 @@ test('checkHost：范围内的判 supported', () => {
 test('checkHost：比下线旧 / 超上线都判出来', () => {
   assert.equal(checkHost({ version: '0.1.7-rc.2' }).status, 'older')
   assert.equal(checkHost({ version: '0.2.1-alpha.5' }).status, 'supported')
-  assert.equal(checkHost({ version: '0.3.0' }).status, 'newer')
+  assert.equal(checkHost({ version: '0.3.0' }).status, 'supported')
+  assert.equal(checkHost({ version: '0.4.9' }).status, 'supported')
+  assert.equal(checkHost({ version: '0.5.0' }).status, 'newer')
   assert.equal(checkHost({ version: '1.0.0' }).status, 'newer')
 })
 
